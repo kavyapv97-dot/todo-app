@@ -121,7 +121,13 @@ export default function TodoApp() {
       {(showAdd || editTask) && (
         <AddTaskModal
           task={editTask}
-          onSave={editTask ? updateTask : (data) => addTask(data as Omit<Task, 'id' | 'createdAt' | 'completed'>)}
+          onSave={(data) => {
+            if (editTask) {
+              updateTask(data as Task);
+            } else {
+              addTask(data as Omit<Task, 'id' | 'createdAt' | 'completed'>);
+            }
+          }}
           onClose={() => { setShowAdd(false); setEditTask(null); }}
         />
       )}
