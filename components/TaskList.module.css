@@ -1,0 +1,36 @@
+/* components/TaskList.module.css */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding: 64px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.emptyIcon {
+  font-size: 40px;
+  color: var(--text-faint);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.emptyTitle {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--text-muted);
+}
+
+.emptySubtitle {
+  font-size: 13px;
+  color: var(--text-faint);
+  max-width: 260px;
+  line-height: 1.6;
+}

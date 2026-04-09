@@ -1,0 +1,160 @@
+/* components/TaskCard.module.css */
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px 14px 10px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  cursor: default;
+}
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.card[data-completed="true"] {
+  opacity: 0.5;
+}
+
+/* left priority stripe */
+.priorityBar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.priorityBar[data-priority="high"]   { background: var(--high); }
+.priorityBar[data-priority="medium"] { background: var(--medium); }
+.priorityBar[data-priority="low"]    { background: var(--low); }
+
+/* checkbox */
+.checkbox {
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  color: #fff;
+}
+.checkbox:hover { border-color: var(--accent); }
+.checkbox[data-completed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: checkPop 0.25s ease;
+}
+
+/* body */
+.body {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+  transition: color var(--transition);
+}
+.title[data-completed="true"] {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.2px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  text-transform: capitalize;
+}
+.badge[data-priority="high"]   { background: var(--high-soft);   color: var(--high);   border-color: rgba(255,95,109,0.2); }
+.badge[data-priority="medium"] { background: var(--medium-soft); color: var(--medium); border-color: rgba(255,179,71,0.2); }
+.badge[data-priority="low"]    { background: var(--low-soft);    color: var(--low);    border-color: rgba(62,207,142,0.2); }
+
+.due {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+.due[data-overdue="true"] {
+  color: var(--high);
+  background: var(--high-soft);
+  border-color: rgba(255,95,109,0.2);
+}
+
+/* action buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.card:hover .actions { opacity: 1; }
+
+.editBtn, .deleteBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  color: var(--text-muted);
+}
+.editBtn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.deleteBtn:hover {
+  background: rgba(255,71,87,0.1);
+  color: var(--danger);
+}
+.deleteBtn[data-confirming="true"] {
+  background: var(--danger);
+  color: #fff;
+}
